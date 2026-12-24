@@ -42,7 +42,7 @@ class StudentRecord{
     return true;
 }
 
-    public function getScore(string $courseCode): float{
+    public function getScore(string $courseCode): ?float{
         return $this->scores[$courseCode] ?? null;
     }
 
@@ -54,30 +54,23 @@ class StudentRecord{
         if ($this->getCourseCount() == 0){
             return 0.00;
         }
-        return array_sum($this->scores) / $this->getCourseCount();
+        return round(array_sum($this->scores) / $this->getCourseCount(), 2);
     }
 
-    public function getGrade(string $courseCode){
-        if ($this->scores[$courseCode] === null){
-            echo "N/A";
-        } elseif ($this->scores[$courseCode] >= 80){
-            echo "A";
-        } elseif ($this->scores[$courseCode] >= 75){
-            echo "B+";
-        } elseif ($this->scores[$courseCode] >= 70){
-            echo "B";
-        } elseif ($this->scores[$courseCode] >= 65){
-            echo "C+";
-        } elseif ($this->scores[$courseCode] >= 60){
-            echo "C";
-        } elseif ($this->scores[$courseCode] >= 55){
-            echo "D+";
-        } elseif ($this->scores[$courseCode] >= 50){
-            echo "D";
-        } elseif ($this->scores[$courseCode] >= 45){
-            echo "E";
-        } else {
-            echo "F";
+    public function getGrade(string $courseCode): string{
+        if ($this->getScore($courseCode) === null){
+            return "N/A";
         }
+        return match (true){
+            $this->scores[$courseCode] >= 80 => "A",
+            $this->scores[$courseCode] >= 75 => "B+",
+            $this->scores[$courseCode] >= 70 => "B",
+            $this->scores[$courseCode] >= 65 => "C+",
+            $this->scores[$courseCode] >= 60 => "C",
+            $this->scores[$courseCode] >= 55 => "D+",
+            $this->scores[$courseCode] >= 50 => "D",
+            $this->scores[$courseCode] >= 45 => "E",
+            default => "F"
+        };
     }
 }

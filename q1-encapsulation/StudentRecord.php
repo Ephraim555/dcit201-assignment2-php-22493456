@@ -27,18 +27,19 @@ class StudentRecord{
 
     public function addScore(string $courseCode, float $score): bool{
         if (!preg_match('/^[A-Z]{4} \d{3}$/D', $courseCode)){
-            echo "Course Code must match '*four capital letters, a space  and three digits*' \n";
+            echo "Course Code must match '*four capital letters, a space  and three digits*' format. Invalid course code added: ".$courseCode;
         return false;
     }
     if ($score < 0 || $score >100){
-        echo "Score must be between 0 and 100 \n";
+        echo "Invalid score added for ".$courseCode.". Score must be between 0 and 100";
         return false;
     }
     if (isset($this->scores[$courseCode])){ 
-        echo "Course has already been added! \n";
+        echo $courseCode . " has already been added! "."\n";
         return false;
     }
     $this->scores[$courseCode] = $score;
+    echo $courseCode . ": ". $score ." successfully added!";
     return true;
 }
 

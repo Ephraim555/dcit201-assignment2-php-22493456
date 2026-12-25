@@ -24,9 +24,9 @@ require 'StudentRecord.php';
     echo "\n";
     echo "Grade for DCIT 440: ".$studentrecord->getGrade("DCIT 440");
     echo "\n";
-    echo " Grade for STAT 230: ".$studentrecord->getGrade("STAT 230");
+    echo "Grade for STAT 230: ".$studentrecord->getGrade("STAT 230");
     echo "\n";
-    echo " Grade for CBAS 340: ".$studentrecord->getGrade("CBAS 340");
+    echo "Grade for CBAS 340: ".$studentrecord->getGrade("CBAS 340");
     echo "\n";
 
     echo "Name: ". $studentrecord->getName();
@@ -38,7 +38,6 @@ require 'StudentRecord.php';
 
     try{
         $studentrecord = new StudentRecord("22445678", "");
-        $studentrecord->setName("");
     } catch(InvalidArgumentException $e) {
         echo $e->getMessage()."\n";
     }

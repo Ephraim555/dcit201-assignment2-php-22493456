@@ -18,8 +18,8 @@ declare(strict_types=1);
         }
 
         final public function applyDiscount(float $percent): void{
-            $this->price = $this->getPrice() -($this->getPrice() * $percent);
-            echo number_format($this->price, 2);
+            $this->price = $this->getPrice() -($this->getPrice() * ($percent/100));
+            $this->price;
         }
     }
 

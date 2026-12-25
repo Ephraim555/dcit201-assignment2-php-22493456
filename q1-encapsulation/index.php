@@ -2,7 +2,6 @@
 // Name: Ephraim Sowah-Ablorh, SID: 22493456, Question 1
 declare(strict_types=1);
 
-use Uri\WhatWg\InvalidUrlException;
 
 require 'StudentRecord.php';
 
@@ -20,14 +19,21 @@ require 'StudentRecord.php';
     $studentrecord->addScore("Dcit 0y1", 34);
     echo "\n";
 
-    
-    echo "Average: " . $studentrecord->getAverage();
+
+    echo "Average Score: " . $studentrecord->getAverage();
     echo "\n";
-    echo $studentrecord->getGrade("DCIT 440");
+    echo "Grade for DCIT 440: ".$studentrecord->getGrade("DCIT 440");
     echo "\n";
-    echo $studentrecord->getGrade("STAT 230");
+    echo " Grade for STAT 230: ".$studentrecord->getGrade("STAT 230");
     echo "\n";
-    echo $studentrecord->getGrade("CBAS 340");
+    echo " Grade for CBAS 340: ".$studentrecord->getGrade("CBAS 340");
+    echo "\n";
+
+    echo "Name: ". $studentrecord->getName();
+    echo "\n";
+    echo "Score for DCIT 440: ". $studentrecord->getScore("DCIT 440");
+    echo "\n";
+    echo "Course Count: " . $studentrecord->getCourseCount();
     echo "\n";
 
     try{

@@ -3,16 +3,7 @@
 declare(strict_types=1);
 
     class Product{
-        protected string $name;
-        protected float $price;
-        private string $sku;
-
-        function __construct(string $name, float $price, string $sku)
-        {
-            $this->name = $name;
-            $this->price = $price;
-            $this->sku = $sku;
-        }
+        function __construct(protected string $name, protected float $price,private string $sku){}
 
         final public function getSku(): string{
             return $this->sku;
@@ -26,8 +17,9 @@ declare(strict_types=1);
             return $this->name." (".$this->getSku().") - GHS " . number_format($this->getPrice(), 2);
         }
 
-        final public function applyDiscount(float $percent): float{
-            return $this->getPrice() -($this->getPrice() * $percent);
+        final public function applyDiscount(float $percent): void{
+            $this->price = $this->getPrice() -($this->getPrice() * $percent);
+            echo number_format($this->price, 2);
         }
     }
 

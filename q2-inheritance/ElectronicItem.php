@@ -6,13 +6,13 @@ class ElectronicItem extends Product{
     
     function __construct(string $name, float $price, string $sku, protected int $warrantyMonths)
     {
-        return parent::__construct($name, $price, $sku);
+        parent::__construct($name, $price, $sku);
     }
 
     #[Override]
     function getSummary(): string
     {
-        return parent::getSummary() . " Warranty: " . $this->warrantyMonths. " months";
+        return parent::getSummary() . " | Warranty: " . $this->warrantyMonths. " months";
     }
 }
 ?>

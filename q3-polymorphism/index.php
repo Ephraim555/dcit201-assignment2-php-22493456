@@ -17,7 +17,7 @@ $paymentMethods = [$bankTransfer, $cashPayment, $mobileMoney, $cardPayment];
 
 $totalFee = 0;
 foreach($paymentMethods as $method){
-    echo Checkout($method, 200);
+    echo checkout($method, 200);
     $totalFee += $method->getFee(200);
 }
 echo "Total Fees: GHS". number_format($totalFee, 2);

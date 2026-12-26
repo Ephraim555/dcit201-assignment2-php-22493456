@@ -15,7 +15,7 @@ class BankTransfer implements PaymentMethod{
     #[Override]
     public function getName(): string
     {
-        return $this->bankName;
+        return "Bank Name: ".$this->bankName;
     }
 }
 ?>

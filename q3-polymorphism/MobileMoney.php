@@ -19,7 +19,7 @@ class MobileMoney implements PaymentMethod{
     #[Override]
     public function getName(): string
     {
-        return "Card ending in " . $this->network->value;
+        return "Mobile Money Network: ".$this->network->value;
     }
 }
 ?>

@@ -1,10 +1,11 @@
 <?php
 // Name: Ephraim Sowah-Ablorh, SID: 22493456, Question 3
 declare(strict_types=1);
+require_once 'PaymentMethod.php';
 
 class CardPayment implements PaymentMethod{
 
-    function __construct(private string $cardname)
+    function __construct(private string $cardNumber)
     {
     }
 
@@ -17,7 +18,7 @@ class CardPayment implements PaymentMethod{
     #[Override]
     public function getName(): string
     {
-        return substr($this->cardname, -4);
+        return substr($this->cardNumber, -4);
     }
 }
 ?>

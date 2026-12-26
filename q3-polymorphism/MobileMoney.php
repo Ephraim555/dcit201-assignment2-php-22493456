@@ -8,7 +8,7 @@ class MobileMoney implements PaymentMethod{
     function __construct(private Network $network, private string $phone)
     {
         if (!preg_match('/^0\d{9}$/D', $phone)){
-            throw new InvalidArgumentException("Phone number must be 10 digits starting with 0");
+            throw new InvalidArgumentException("Phone number must be 10 digits starting with 0 got " .$phone);
         }
     }
 
@@ -19,7 +19,7 @@ class MobileMoney implements PaymentMethod{
     #[Override]
     public function getName(): string
     {
-        return "Mobile Money Network: ".$this->network->value;
+        return "Mobile Money "."\n". "Network: ".$this->network->value;
     }
 }
 ?>

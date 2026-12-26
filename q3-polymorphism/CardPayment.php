@@ -18,7 +18,7 @@ class CardPayment implements PaymentMethod{
     #[Override]
     public function getName(): string
     {
-        return "Card ending in ".substr($this->cardNumber, -4);
+        return "Card. Ends with: ".substr($this->cardNumber, -4);
     }
 }
 ?>

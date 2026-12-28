@@ -9,7 +9,7 @@ function saveReport(Exportable $e, array $rows, string $basename): string{
         mkdir("output");
     }
 
-    $path = "output/". $basename . $e->getFileExtension();
+    $path = "output/". $basename . "." . $e->getFileExtension();
 
     file_put_contents($path, $e->export($rows));
 

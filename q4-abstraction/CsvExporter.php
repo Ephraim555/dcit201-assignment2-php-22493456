@@ -8,7 +8,7 @@ class CsvExporter extends ReportExporter{
     #[Override]
     public function formatHeader(array $columns): string
     {
-        return implode(", ", $columns);
+        return implode(",", $columns);
     }
 
     #[Override]

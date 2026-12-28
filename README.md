@@ -131,13 +131,13 @@ Phone number must be 10 digits starting with 0 got 33457
 
 **How `checkout()` gives a different result for each object:**
 
-Checkout gives different results for each object as a result of polymorphism. For each object, checkout gets passed $method->getFee(amount) and it specifically picks the right fee based on the objects specified $method
+This is polymorphism. `checkout()` accepts any object that implements `PaymentMethod` and calls `$method->getName()` and `$method->getFee($amount)` on it. Each class has its own version of these methods, so PHP runs the version that belongs to the object passed in.
 
 **Supporting a gift voucher (what to add, what not to change):**
 
-I would add a Voucher class that implements its own getFee() and getName() methods.
+I would add a `Voucher` class that implements `PaymentMethod`, with its own `getName()` and `getFee()` methods.
 
-I would need to change 
+I would not need to change `checkout()`, the `PaymentMethod` interface or the existing payment classes.
 
 ## Question 4: Abstraction
 
@@ -177,12 +177,16 @@ Error: Cannot instantiate abstract class ReportExporter
 
 **Why `export()` is final while `formatHeader()` and `formatRow()` are abstract:**
 
-TODO
+`export()` is final so that the order of the steps (header, rows, footer) stays the same and cannot be changed by child classes.
+
+`formatHeader()` and `formatRow()` are abstract because the formatting is different for each file type. Every concrete class that extends `ReportExporter` must provide its own version of both methods.
 
 **Roles of the interface, the abstract class and the trait:**
 
-TODO
+- **Interface (`Exportable`):** defines what every exporter must have, `export()` and `getFileExtension()`, without any code. This lets `saveReport()` accept any exporter.
+- **Abstract class (`ReportExporter`):** provides the code that all exporters share, such as `export()` and `formatFooter()`, and leaves the formatting to its child classes.
+- **Trait (`Timestampable`):** provides the reusable `stamp()` method, which can be added to any class without inheritance.
 
 ## Use of AI tools
 
-TODO
+I used Claude AI to explain the instructions and PHP syntax, to give example code that I adapted, and to test my code and find bugs I didn't notice.
